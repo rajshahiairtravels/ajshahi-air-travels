@@ -936,6 +936,10 @@
         let selectedAdvanceCustPhone = null;
         let syncQueue = Promise.resolve();
 
+        // One-time reconciliation of the legacy Cash In/Cash Out balance.
+        // This restores the previous Cash in Hand difference without adding a Mobile Banking UI.
+        const LEGACY_CASH_BALANCE_ADJUSTMENT = 5372;
+
         // Helper: HTML Escape for XSS prevention
         function escapeHtml(value) {
             return String(value ?? '')
@@ -2088,6 +2092,9 @@
                 const amt = Number(t.amount);
                 if (Number.isFinite(amt) && amt > 0) bortomanCash += amt;
             });
+
+            // Reconcile the previous system's Cash In/Cash Out balance.
+            bortomanCash += LEGACY_CASH_BALANCE_ADJUSTMENT;
 
             // Overall Outstanding Due Calculation
             let activeDueMap = {};
