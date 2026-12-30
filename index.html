@@ -138,10 +138,7 @@
                     <i class="fa-solid fa-box-archive"></i>
                     <span>অন্যান্য প্রোডাক্ট</span>
                 </button>
-                <button onclick="switchTab('banking')" id="nav-banking" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm flex items-center space-x-2 text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
-                    <i class="fa-solid fa-wallet"></i>
-                    <span>মোবাইল ব্যাংকিং</span>
-                </button>
+
                 <button onclick="switchTab('expense')" id="nav-expense" class="tab-btn px-4 py-2 rounded-lg font-medium text-sm flex items-center space-x-2 text-slate-600 hover:bg-slate-100 transition whitespace-nowrap">
                     <i class="fa-solid fa-money-bill-transfer"></i>
                     <span>দোকানের খরচ</span>
@@ -452,70 +449,6 @@
                             <div>
                                 <label class="block text-xs font-medium text-slate-600 mb-1">ঠিকানা</label>
                                 <input type="text" id="prodCustAddress" class="w-full border rounded-lg px-3 py-2 text-sm bg-white" placeholder="ঠিকানা">
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-lg transition shadow-sm">
-                            সাবমিট করুন
-                        </button>
-                    </form>
-                </div>
-            </section>
-
-            <!-- 5. MOBILE BANKING TAB -->
-            <section id="tab-banking" class="tab-content hidden">
-                <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-sm border p-6 sm:p-8">
-                    <h2 class="text-xl font-bold text-slate-800 mb-6 flex items-center space-x-2 border-b pb-3">
-                        <i class="fa-solid fa-wallet text-blue-600"></i>
-                        <span>মোবাইল ব্যাংকিং সেবা</span>
-                    </h2>
-                    <form id="formBanking" onsubmit="handleTransaction(event, 'banking')" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">অপারেটর</label>
-                                <select id="bankOperator" class="w-full border rounded-lg px-4 py-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                    <option value="Bikash">বিকাশ (Bkash)</option>
-                                    <option value="Nogod">নগদ (Nagad)</option>
-                                    <option value="Rocket">রকেট (Rocket)</option>
-                                    <option value="Upai">উপায় (Upai)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">মাধ্যম</label>
-                                <select id="bankMedium" class="w-full border rounded-lg px-4 py-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                    <option value="Cash Out">Cash Out</option>
-                                    <option value="Cash In">Cash In</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">পেমেন্ট</label>
-                                <select id="bankPaymentType" class="w-full border rounded-lg px-4 py-2.5 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                                    <option value="Paid">নগদ (Paid)</option>
-                                    <option value="Due">বাকি (Due)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-slate-700 mb-1">টাকার পরিমাণ (৳)</label>
-                            <input type="number" id="bankAmount" min="1" required class="w-full border rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="উদাহরণ: ১০০০">
-                        </div>
-
-                        <!-- Customer Info -->
-                        <div class="border-t pt-4 mt-4 space-y-4 bg-slate-50 p-4 rounded-xl">
-                            <h4 class="text-sm font-semibold text-slate-700">গ্রাহকের তথ্য</h4>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">নাম</label>
-                                    <input type="text" id="bankCustName" class="w-full border rounded-lg px-3 py-2 text-sm bg-white" placeholder="গ্রাহকের নাম">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-medium text-slate-600 mb-1">ফোন নম্বর</label>
-                                    <input type="text" id="bankCustPhone" class="w-full border rounded-lg px-3 py-2 text-sm bg-white" placeholder="মোবাইল নম্বর">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-slate-600 mb-1">ঠিকানা</label>
-                                <input type="text" id="bankCustAddress" class="w-full border rounded-lg px-3 py-2 text-sm bg-white" placeholder="ঠিকানা">
                             </div>
                         </div>
 
@@ -1196,30 +1129,78 @@
         function trToDb(t){ return {id:String(t.id),advance_id:String(t.advanceId),cust_name:t.custName||'গ্রাহক',cust_phone:t.custPhone||'',amount:Number(t.amount),date:t.date,time:t.time||'',details:t.details||'মূল ক্যাশে ট্রান্সফার'}; }
         function dbToTr(r){ return {id:String(r.id),type:'AdvanceTransfer',advanceId:String(r.advance_id||''),custName:r.cust_name||'গ্রাহক',custPhone:r.cust_phone||'',amount:Number(r.amount)||0,date:String(r.date||''),time:r.time||'',details:r.details||'মূল ক্যাশে ট্রান্সফার'}; }
 
+        // Read every Supabase page. A normal select can silently stop at the project's
+        // configured row limit (often 1,000), which makes old transactions disappear
+        // from the calculated balance after a reload.
+        async function fetchAllSupabaseRows(tableName) {
+            const pageSize = 500;
+            const allRows = [];
+            for (let from = 0; ; from += pageSize) {
+                const { data, error } = await supabaseClient
+                    .from(tableName)
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .order('id', { ascending: false })
+                    .range(from, from + pageSize - 1);
+                if (error) throw error;
+                const page = Array.isArray(data) ? data : [];
+                allRows.push(...page);
+                if (page.length < pageSize) break;
+            }
+            return allRows;
+        }
+
+        // Keep all local-only entries (for example, entries created while offline),
+        // while letting the database version win when the same ID exists in both.
+        function mergeRecordsById(localRows, remoteRows) {
+            const map = new Map();
+            (Array.isArray(localRows) ? localRows : []).forEach(row => {
+                if (row && row.id !== undefined && row.id !== null && String(row.id).trim()) {
+                    map.set(String(row.id), row);
+                }
+            });
+            (Array.isArray(remoteRows) ? remoteRows : []).forEach(row => {
+                if (row && row.id !== undefined && row.id !== null && String(row.id).trim()) {
+                    map.set(String(row.id), row);
+                }
+            });
+            return Array.from(map.values());
+        }
+
         async function fetchGoogleSheetData() {
             loadLocalDataSafely();
             updateSyncStatus('Syncing...', 'bg-blue-800 text-blue-200');
             try {
-                const [txRes, advRes, trRes] = await Promise.all([
-                    supabaseClient.from('transactions').select('*').order('created_at',{ascending:false}),
-                    supabaseClient.from('advance_payments').select('*').order('created_at',{ascending:false}),
-                    supabaseClient.from('advance_transfers').select('*').order('created_at',{ascending:false})
+                const [rawTx, rawAdv, rawTr] = await Promise.all([
+                    fetchAllSupabaseRows('transactions'),
+                    fetchAllSupabaseRows('advance_payments'),
+                    fetchAllSupabaseRows('advance_transfers')
                 ]);
-                if(txRes.error) throw txRes.error;
-                if(advRes.error) throw advRes.error;
-                if(trRes.error) throw trRes.error;
-                const remoteTx = normalizeTransactions((txRes.data||[]).map(dbToTx));
-                const remoteAdv = normalizeAdvances((advRes.data||[]).map(dbToAdv));
-                const remoteTr = normalizeTransfers((trRes.data||[]).map(dbToTr));
-                // Supabase is canonical once it contains data. Local cache is only used when remote is empty.
-                if(remoteTx.length || remoteAdv.length || remoteTr.length || !transactions.length){
-                    transactions=remoteTx; advancePayments=remoteAdv; advanceTransfers=remoteTr;
+                const remoteTx = normalizeTransactions(rawTx.map(dbToTx));
+                const remoteAdv = normalizeAdvances(rawAdv.map(dbToAdv));
+                const remoteTr = normalizeTransfers(rawTr.map(dbToTr));
+
+                // Never replace the local cache with a partial/invalid remote result.
+                if (remoteTx.length !== rawTx.length || remoteAdv.length !== rawAdv.length || remoteTr.length !== rawTr.length) {
+                    throw new Error('কিছু অনলাইন রেকর্ড যাচাইয়ে ব্যর্থ হয়েছে; নিরাপত্তার জন্য Local Data রাখা হয়েছে।');
                 }
+
+                transactions = mergeRecordsById(transactions, remoteTx);
+                advancePayments = mergeRecordsById(advancePayments, remoteAdv);
+                advanceTransfers = mergeRecordsById(advanceTransfers, remoteTr);
+                const mergedHasLocalOnly = transactions.length > remoteTx.length ||
+                    advancePayments.length > remoteAdv.length || advanceTransfers.length > remoteTr.length;
+
                 saveToLocalStorageQuiet();
+                if (mergedHasLocalOnly) {
+                    // Restore local-only/offline entries to the cloud using ID-based upsert.
+                    const repaired = await syncToGoogleSheet();
+                    if (!repaired) throw new Error('Local-only রেকর্ড রাখা হয়েছে, কিন্তু Supabase-এ পুনরায় Sync হয়নি।');
+                }
                 updateSyncStatus('Online • Synced','bg-emerald-600 text-white');
             } catch(e) {
                 console.error('Supabase load failed:', e);
-                updateSyncStatus('Offline • Local','bg-amber-600 text-white');
+                updateSyncStatus('Offline • Local / যাচাই প্রয়োজন','bg-amber-600 text-white');
             }
             initializeAppContent();
         }
@@ -1502,16 +1483,7 @@
                 custPhone = document.getElementById('prodCustPhone').value.trim();
                 custAddress = document.getElementById('prodCustAddress').value.trim();
             }
-            else if (type === 'banking') {
-                const operator = document.getElementById('bankOperator').value;
-                const medium = document.getElementById('bankMedium').value;
-                amount = parseFloat(document.getElementById('bankAmount').value);
-                paymentType = document.getElementById('bankPaymentType').value;
-                details = `মোবাইল ব্যাংকিং [${operator} - ${medium}]`;
-                custName = document.getElementById('bankCustName').value.trim();
-                custPhone = document.getElementById('bankCustPhone').value.trim();
-                custAddress = document.getElementById('bankCustAddress').value.trim();
-            }
+
 
             if (!Number.isFinite(amount) || amount <= 0) {
                 alert('টাকার পরিমাণ শূন্য বা নেগেটিভ হতে পারবে না। সঠিক পরিমাণ দিন।');
@@ -1560,7 +1532,6 @@
                     </div>
                 `;
             }
-            else if (type === 'banking') document.getElementById('formBanking').reset();
 
             alert(synced ? 'এন্ট্রি সংরক্ষিত ও অনলাইনে সিঙ্ক হয়েছে।' : 'এন্ট্রি এই ব্রাউজারে সংরক্ষিত হয়েছে, কিন্তু অনলাইন সিঙ্ক ব্যর্থ। ইন্টারনেট/ডাটাবেস যাচাই করে আবার সিঙ্ক করুন।');
         }
@@ -1613,7 +1584,6 @@
                 case 'photocopy': return 'ফটো কপি';
                 case 'print': return 'প্রিন্ট';
                 case 'products': return 'অন্যান্য প্রোডাক্ট';
-                case 'banking': return 'মোবাইল ব্যাংকিং';
                 case 'expense': return 'দোকানের খরচ';
                 case 'due-collection': return 'বাকি আদায়';
                 default: return type;
@@ -2077,20 +2047,46 @@
             let bortomanCash = 0;
             let recentHTML = '';
 
-            // Current Cash: Paid transactions + Due collections + Transferred advance - Expenses
+            // Central Cash-in-Hand accounting. Due sales do not enter cash until collected.
+            // Mobile Banking: Cash Out = physical cash received (+); Cash In = cash paid (-).
             transactions.forEach(tx => {
-                const amt = Number(tx.amount) || 0;
-                if (tx.paymentType === 'Paid' && tx.category !== 'দোকানের খরচ') {
-                    bortomanCash += amt;
-                }
-                if (tx.category === 'দোকানের খরচ') {
+                const amt = Number(tx.amount);
+                if (!Number.isFinite(amt) || amt <= 0) return;
+
+                if (tx.category === 'দোকানের খরচ' || tx.paymentType === 'Expense') {
                     bortomanCash -= amt;
+                    return;
                 }
+                if (tx.category === 'বাকি আদায়') {
+                    // Collection is a real cash receipt, regardless of legacy payment label.
+                    bortomanCash += amt;
+                    return;
+                }
+                if (tx.paymentType !== 'Paid') return;
+
+                if (tx.category === 'মোবাইল ব্যাংকিং') {
+                    const details = String(tx.details || '').toLowerCase();
+                    if (details.includes('cash in')) {
+                        // Cash In: customer gives physical cash to the shop.
+                        // If marked Due, the cash has not actually been received yet.
+                        if (tx.paymentType === 'Paid') bortomanCash += amt;
+                    } else if (details.includes('cash out')) {
+                        // Cash Out: shop hands physical cash to the customer,
+                        // even when the customer has not settled the amount (Due).
+                        bortomanCash -= amt;
+                    } else {
+                        // Unknown legacy banking type: do not silently change cash.
+                        console.warn('Mobile banking entry has no Cash In/Out marker:', tx.id, tx.details);
+                    }
+                    return;
+                }
+                bortomanCash += amt;
             });
 
-            // Add transferred advance cash to main cash
+            // Only transferred advance money enters the main cash balance.
             advanceTransfers.forEach(t => {
-                bortomanCash += (Number(t.amount) || 0);
+                const amt = Number(t.amount);
+                if (Number.isFinite(amt) && amt > 0) bortomanCash += amt;
             });
 
             // Overall Outstanding Due Calculation
@@ -2184,7 +2180,7 @@
                 recentHTML = `<tr><td colspan="6" class="p-4 text-center text-slate-400">আজকে এখনো কোনো লেনদেন হয়নি।</td></tr>`;
             }
 
-            document.getElementById('dashBortomanCash').innerText = `৳ ${bortomanCash}`;
+            document.getElementById('dashBortomanCash').innerText = `৳ ${Number(bortomanCash.toFixed(2))}`;
             document.getElementById('dashAdvanceBalance').innerText = `৳ ${getTotalAdvanceBalance()}`;
             document.getElementById('dashTodaySales').innerText = `৳ ${todayTotalSales}`;
             document.getElementById('dashTodayDue').innerText = `৳ ${todayDue}`;
